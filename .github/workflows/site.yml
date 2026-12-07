@@ -4,6 +4,7 @@ name: site
 # Cloudflare Workers static assets. Brand changes reach the site by a sources.lock bump commit.
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
@@ -12,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  group: site-${{ github.event_name != 'push' && github.ref || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:

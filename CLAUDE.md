@@ -18,3 +18,7 @@ Adopted 2026-12-07 from "LLM UI Smells" (https://gist.github.com/birep/bb865b279
 Before merging a UI change, check it against these eight rules and say in the PR body that you did.
 
 Here: the all-monospace page is deliberate, because it mirrors the `curl zaofang.sh` text. That is no licence for monospace eyebrow labels.
+
+## Merging
+
+main merges through the merge queue on green CI (squash). Only our own PRs: never queue, auto-merge, approve or bypass a fork or outside PR.
